@@ -1,0 +1,33 @@
+# Dépendances Node.js
+node_modules/
+
+# Builds
+.next/
+dist/
+build/
+
+# Tests
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Cache
+.vite/
+.vitest-cache/
+
+# Fichiers temporaires
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Variables d'environnement
+.env
+.env.local
+.env.production

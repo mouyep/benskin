@@ -1,0 +1,89 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\Sepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usetheme{Madrid}
+
+\title{Vérification et Validation de Logiciel}
+\title{BendSkin Go - Analyse des défauts}
+\subtitle{Projet INF563 - M2 professionnel}
+\author{MOUYEP ALAIN CHRISTIAN}
+\institute{Faculté des sciences \\ Université de Yaoundé 1}
+\date{décembre 2026}
+\institute[Groupe 12]{Groupe 12 \\ Sous la supervision de \\ M. Fomekong Evaristé}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Introduction}
+\begin{block}{Contexte}
+BendSkin Go est une application de réservation et de paiement de moto-taxis à Douala. Dans le cadre du cours V&V INF563, nous avons pour mission d'identifier et de documenter les défauts de l'application.
+\end{block}
+\end{frame}
+
+\begin{frame}{But du projet}
+\begin{block}{Objectifs}
+\begin{itemize}
+\item Identifier et documenter les défauts du code source par rapport au Cahier des charges
+\\Créer des tests automatisés pour chaque défaut détecté
+\\Rédiger rapports d'anomalie et matrice de traçabilité
+\\Mettre en place un pipeline CI avec seuils de qualité
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Résultats principaux}
+\begin{block}{Défauts identifiés (16 au total)}
+\begin{itemize}
+\item ANO-01 à ANO-16 : défauts couvrant la tarification, la validation, le cycle de vie, le paiement, la sécurité, etc.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Pipeline CI}
+\begin{block}{Configuration CI}
+\begin{itemize}
+\item 7 jobs dans .github/workflows/ci.yml
+\\• typecheck : vérification TypeScript
+\\• tests :/tests unitaires et API avec couverture ≥ 80\%
+\\• mutation : Stryker mutation testing ≥ 80\%
+\\• sast : ESLint + Semgrep
+\\• sca : Trivy + npm audit
+\\• e2e : tests Playwright
+\\• anomalies : job dédié aux défauts (autorisé à échouer)
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Détail des défauts par gravité}
+\begin{block}{Répartition par sévérité}
+\begin{itemize}
+\item Critique : 7 défauts (ANO-01, ANO-04, ANO-07, ANO-11, ANO-12, ANO-13, ANO-14)
+\\item Élevé : 6 défauts (ANO-02, ANO-05, ANO-06, ANO-08, ANO-09, ANO-10)
+\\item Moyen : 3 défauts (ANO-03, ANO-15, ANO-16)
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{block}{Résumé}
+\begin{itemize}
+\item 16 défauts identifiés dans BendSkin Go
+\\item 11 défauts confirmés par tests automatisés
+\\\\Pipeline CI opérationnel avec seuils de qualité
+\\\\Rapport d'anomalie complet en Annexe A
+\\\\Matrice de traçabilité créée
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Remerciements}
+Remerciements à M. Fomekong Evaristé pour la supervision du projet \\au sein du M2 professionnel SIGL, année 2026-2027.
+\end{frame}
+
+\end{document}

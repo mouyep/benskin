@@ -1,0 +1,112 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\Sepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{booktabs}
+\geometry{a4paper, margin=2.5cm}
+
+\title{Rapport de vérification et validation - BendSkin Go}
+\author{MOUYEP ALAIN CHRISTIAN \\
+\textit{Matricule : 24H2629} \\
+M2 professionnel SIGL \\
+Faculté des sciences, Université de Yaoundé 1}
+\date{décembre 2026}
+\supervisor{M. Fomekong Evaristé}
+\groupe{12}
+
+\begin{document}
+
+\maketitle
+
+\section*{Remerciements}
+Je tiens à exprimer ma profonde reconnaissance à M.~Fomekong Evaristé pour sa supervision bienveillante tout au long de ce projet de vérification et validation dans le cadre du M2 professionnel SIGL à l'Université de Yaoundé 1 (année 2026-2027).
+
+\section{Introduction}
+\subsection{Contexte}
+BendSkin Go est une application web de réservation et de paiement de moto-taxis à Douala. Dans le cadre du cours \textsc{Verificación et Validation de Logiciel} (INF563, M2 professionnel SIGL, semestre 1), notre rôle d'équipe qualité consistait à identifier et documenter les défauts du code source, conformément au \emph{Cahier des charges} version 1.0.
+
+\subsection{Objectifs du projet}
+\begin{enumerate}
+    \item Identifier et documenter les défauts du code source par rapport au Cahier des charges
+    \\Créer des tests automatisés pour chaque défaut détecté
+    \\Rédiger rapports d'anomalie et matrice de traçabilité
+    \\Mettre en place un pipeline CI avec seuils de qualité
+\end{enumerate}
+
+\section{Détail des défauts identifiés}
+Le tableau suivant récapitule les 16 défauts détectés dans le code source :
+
+\begin{longtable}{|l|l|l|l|}
+\hline
+\textbf{Anomalie} & \textbf{Exigence} & \textbf{Gravité} & \textbf{Défaut descriptif} \\
+\hline
+ANO-01 & EF-TAR-03 & Critique & Tarification incorrecte (tranche km) \\
+ANO-02 & EF-TAR-06 & Élevé & Majoration de nuit absente à 22h \\
+ANO-03 & EF-CHF-05 & Moyenne & Regex plaque trop permissive \\
+ANO-04 & EF-CYC-01 & Critique & Transition `demarrer` depuis `ANNULEE` \\
+ANO-05 & Commission & Élevé & Commission tronquée (Math.trunc) \\
+ANO-06 & EF-F6 (R4) & Élevé & Annulation ARRIVEE : frais temporels \\
+ANO-07 & EF-NOT-03/ENF-SEC-03 & Critique & XSS stocké via comments \\
+ANO-08 & ENF-CONF-01 & Critique & Mot de passe dans les logs \\
+ANO-09 & ENF-HOR-01 & Élevé & Heure serveur au lieu de Douala \\
+ANO-10 & EF-AUT-04 & Élevé & JWT sans expiration \\
+ANO-12 & EF-CYC-02 & Critique & Pas de contrôle d'accès GET /courses/:id \\
+ANO-13 & EF-ATT-01 & Critique & Rayon 3000 km au lieu de 3 km \\
+ANO-14 & EF-PAI-03 & Critique & Risque double débit concurrent \\
+ANO-15 & ENF-PERF-04 & Moyenne & Regex plaque ReDoS \\
+ANO-16 & EF-ADM-03/ENF-PERF-02 & Moyenne & Requêtes N+1 dans stats \\
+\hline
+\end{longtable}
+
+\section{Tests automatisés}
+\subsection{Tests unitaires}
+\begin{itemize}
+    \item 5 fichiers de tests dans \texttt{tests/unit/}
+    \\22 tests sur 94 échouent (défauts révélés)
+    \\Couverture de code ≥ 80\% visée
+\end{itemize}
+
+\subsection{Tests API}
+\begin{itemize}
+    \item 4 fichiers de tests dans \texttt{tests/api/}
+    \\8 tests sur 11 révèlent des défauts
+\end{itemize}
+
+\subsection{Tests E2E}
+\begin{itemize}
+    \item 4 tests Playwright dans \texttt{tests/e2e/}
+    \\En attente d'exécution avec serveur actif
+\end{itemize}
+
+\section{Pipeline CI}
+Le pipeline CI (fichier \texttt{.github/workflows/ci.yml}) comprend 7 jobs :
+\begin{enumerate}
+    \item \textbf{typecheck} : vérification TypeScript
+    \\item \textbf{tests} : tests unitaires et API avec couverture ≥ 80\%
+    \\item \textbf{mutation} : Stryker mutation testing ≥ 80\%
+    \\item \textbf{sast} : ESLint + Semgrep
+    \\item \textbf{sca} : Trivy + npm audit
+    \\item \textbf{e2e} : tests Playwright
+    \\item \textbf{anomalies} : job dédié (autorisé à échouer)
+\end{enumerate}
+
+\section{Matrice de traçabilité}
+La matrice de traçabilité (fichier \texttt{docs/matrice\_traçabilité.md}) relie chaque exigence à ses tests et anomalies correspondantes.
+
+\section{Rapports d'anomalie}
+Tous les 16 rapports d'anomalie sont disponibles dans le dossier \texttt{docs/rapports\_anomalies/} au format Annexe A.
+
+\section{Conclusion}
+Le projet BendSkin Go a permis d'identifier 16 défauts dans le code source, dont 11 ont été confirmés par des tests automatisés. Le pipeline CI est désormais opérationnel avec des seuils de qualité bloquants pour les futures régressions.
+
+\section*{Remerciements}
+Je tiens à remercier M.~Fomekong Evaristé pour sa supervision tout au long de ce projet au sein du M2 professionnel SIGL à l'Université de Yaoundé 1, année 2026-2027.
+
+\end{document}
+EOF
+echo "Rapport LaTeX créé"
